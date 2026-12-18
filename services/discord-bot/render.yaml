@@ -1,0 +1,15 @@
+services:
+  - type: worker
+    name: tudev-discord-bot
+    runtime: docker
+    dockerfilePath: ./Dockerfile
+    autoDeploy: true
+    envVars:
+      - key: TUDEV_DISCORD_TOKEN
+        sync: false
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: TUDEV_DISCORD_CONFIG_B64
+        sync: false
+      - key: TUDEV_DRAFTS_FILE
+        value: /app/data/drafts.json

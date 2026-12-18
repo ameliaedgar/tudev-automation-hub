@@ -1,0 +1,42 @@
+{
+  "google_drive": {
+    "suitable_folder_id": "YOUR_SUITABLE_DRIVE_FOLDER_ID",
+    "roster_export_file_id": "YOUR_ROSTER_EXPORT_FILE_ID"
+  },
+  "google_sheets": {
+    "form_sheet_id": "YOUR_FORM_RESPONSE_SHEET_ID",
+    "sheet_tab": "Form Responses 1"
+  },
+  "column_mapping": {
+    "email": null,
+    "first_name": null,
+    "last_name": null,
+    "full_name": null,
+    "timestamp": null,
+    "contact_email": null,
+    "access_role": null,
+    "member_role": null,
+    "member_title": null
+  },
+  "defaults": {
+    "access_role": "MEMBER",
+    "member_role": "MEMBER",
+    "member_title": "Member",
+    "role_case": "upper"
+  },
+  "validation": {
+    "allowed_domains": ["temple.edu"],
+    "normalize_bare_accessnet": true,
+    "quarantine_suspected_aliases": false,
+    "require_names": false,
+    "duplicate_strategy": "latest"
+  },
+  "output": {
+    "schema": "import",
+    "template_path": null,
+    "output_dir": "./output",
+    "csv_prefix": "TUDev_Suitable_Import",
+    "report_prefix": "TUDev_Suitable_Report",
+    "state_file": "./state/exported_members.json"
+  }
+}

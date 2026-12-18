@@ -1,0 +1,22 @@
+{
+  "event_id": "EVT-01",
+  "event_type": "workshop",
+  "title": "Spring 2027 Kickoff & Build Your First API Workshop",
+  "subtitle": "Kick off Spring 2027 with TUDev: build and deploy a live REST API in 60 minutes.",
+  "description": "We are kicking off Spring 2027 with our first biweekly hands-on workshop. Whether you are writing your first backend route or looking to meet other builders at Temple, come hang out, grab a seat, and ship a working API project you can add to your portfolio.",
+  "date": "2027-01-20",
+  "start_time": "5:00 PM",
+  "end_time": "6:30 PM",
+  "location": "SERC Classroom / Lab (1925 N. 12th St.)",
+  "speaker": "Alex Rivera (President)",
+  "rsvp_url": "https://tudev.org/events",
+  "slides_or_repo_url": "https://github.com/tudev",
+  "food_or_notes": "Bring your laptop. Open to all Temple majors and experience levels.",
+  "highlights": [
+    "Quick Spring 2027 roadmap and how to get involved with TUDev",
+    "Hands-on walkthrough: designing, testing, and deploying a clean REST API",
+    "Open Q&A and time to meet other Temple student developers"
+  ],
+  "role_mentions": ["undergrad"],
+  "discord_channel": "announcements"
+}

@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>TUDev 25Live Autofill Bookmarklet & Brief Generator</title>
+<style>
+  :root {
+    --cherry: #9D2235;
+    --cherry-dark: #7A1828;
+    --cherry-soft: #FDF2F4;
+    --slate: #1E293B;
+    --muted: #64748B;
+    --border: #E2E8F0;
+    --bg: #F8FAFC;
+    --card: #FFFFFF;
+    --green: #137333;
+    --green-bg: #E6F4EA;
+    --amber-bg: #FEF7E0;
+    --amber: #8A5A00;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background: var(--bg);
+    color: var(--slate);
+    line-height: 1.5;
+    padding: 24px;
+  }
+  .container { max-width: 980px; margin: 0 auto; }
+  header {
+    background: linear-gradient(135deg, var(--cherry), var(--cherry-dark));
+    color: #fff;
+    padding: 24px 28px;
+    border-radius: 14px;
+    margin-bottom: 20px;
+    box-shadow: 0 8px 24px rgba(157, 34, 53, 0.18);
+  }
+  header h1 { margin: 0 0 6px; font-size: 22px; letter-spacing: -0.2px; }
+  header p { margin: 0; opacity: 0.92; font-size: 14px; }
+  .pill-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+  .pill {
+    background: rgba(255,255,255,0.16);
+    border: 1px solid rgba(255,255,255,0.28);
+    padding: 4px 10px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 600;
+  }
+  .grid { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 20px; }
+  @media (max-width: 820px) { .grid { grid-template-columns: 1fr; } }
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 20px;
+    box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+  }
+  .card h2 {
+    margin: 0 0 14px;
+    font-size: 16px;
+    color: var(--cherry);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  label { display: block; font-size: 12px; font-weight: 600; color: var(--muted); margin-bottom: 4px; text-transform: uppercase; letter-spacing: 0.4px; }
+  input, select, textarea {
+    width: 100%;
+    padding: 9px 11px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    font-size: 14px;
+    font-family: inherit;
+    color: var(--slate);
+    margin-bottom: 12px;
+    background: #fff;
+  }
+  input:focus, select:focus, textarea:focus { outline: none; border-color: var(--cherry); box-shadow: 0 0 0 3px rgba(157, 34, 53, 0.12); }
+  .row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .row3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px; }
+  .guardrail-box {
+    border-radius: 10px;
+    padding: 12px 14px;
+    font-size: 13px;
+    margin-bottom: 14px;
+    border: 1px solid var(--border);
+    background: var(--cherry-soft);
+  }
+  .guardrail-box strong { color: var(--cherry); }
+  .dates-strip { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 8px; }
+  .date-chip { background: #fff; border: 1px solid #f1cfd5; border-radius: 8px; padding: 8px; text-align: center; }
+  .date-chip span { display: block; font-size: 11px; color: var(--muted); }
+  .date-chip b { font-size: 13px; color: var(--slate); }
+  .bookmarklet-stage {
+    text-align: center;
+    padding: 20px 16px;
+    border: 2px dashed #CBD5E1;
+    border-radius: 12px;
+    background: #F8FAFC;
+    margin-bottom: 14px;
+  }
+  .bookmarklet-btn {
+    display: inline-block;
+    background: var(--cherry);
+    color: #fff !important;
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 15px;
+    padding: 12px 22px;
+    border-radius: 10px;
+    box-shadow: 0 4px 12px rgba(157, 34, 53, 0.28);
+    cursor: grab;
+    transition: transform 0.12s ease, background 0.12s ease;
+  }
+  .bookmarklet-btn:hover { background: var(--cherry-dark); transform: translateY(-1px); }
+  .hint { font-size: 12px; color: var(--muted); margin-top: 10px; }
+  .btn-row { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
+  button.sec {
+    flex: 1;
+    padding: 9px 12px;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    background: #fff;
+    color: var(--slate);
+    font-weight: 600;
+    font-size: 13px;
+    cursor: pointer;
+  }
+  button.sec:hover { background: #F1F5F9; border-color: #CBD5E1; }
+  pre.brief {
+    background: #0F172A;
+    color: #E2E8F0;
+    padding: 14px;
+    border-radius: 10px;
+    font-size: 12px;
+    overflow-x: auto;
+    white-space: pre-wrap;
+    margin: 12px 0 0;
+  }
+  ol.steps { padding-left: 18px; margin: 8px 0 0; font-size: 13px; color: #334155; }
+  ol.steps li { margin-bottom: 6px; }
+  .toast {
+    display: none;
+    margin-top: 8px;
+    padding: 8px 12px;
+    border-radius: 8px;
+    background: var(--green-bg);
+    color: var(--green);
+    font-size: 13px;
+    font-weight: 600;
+  }
+</style>
+</head>
+<body>
+<div class="container">
+  <header>
+    <h1>TUDev 25Live Room Reservation Autofill &amp; Guardrail Tool</h1>
+    <p>Pre-filled for SERC classrooms/labs (25–40 people, Projector/HDMI, Whiteboard, 15m setup/teardown). Works client-side in your local browser after Temple SSO + Duo 2FA login.</p>
+    <div class="pill-row">
+      <span class="pill">T-14 Day Prep Buffer</span>
+      <span class="pill">T-10 Day Hard Cutoff</span>
+      <span class="pill">RSO Room Fee: $0</span>
+      <span class="pill">Event Services: screserv@temple.edu</span>
+    </div>
+  </header>
+
+  <div class="grid">
+    <div class="card">
+      <h2>
+        <span>1. Select Spring 2027 Event or Customize</span>
+      </h2>
+      <label for="preset">Spring 2027 Preset</label>
+      <select id="preset">
+        <option value="0">EVT-01: Spring 2027 Kickoff &amp; Workshop #1 (Wed Jan 20)</option>
+        <option value="1">EVT-02: Biweekly Workshop #2 (Wed Feb 03)</option>
+        <option value="2">EVT-03: Biweekly Workshop #3 (Wed Feb 17)</option>
+        <option value="3">EVT-04: Biweekly Workshop #4 — Post-Break (Wed Mar 10)</option>
+        <option value="4">EVT-05: Biweekly Workshop #5 (Wed Mar 24)</option>
+        <option value="5">EVT-06: Spring Club Collab — Complex Event (Fri Apr 02)</option>
+        <option value="6">EVT-07: Biweekly Workshop #6 (Wed Apr 07)</option>
+        <option value="7">EVT-08: Biweekly Workshop #7 — Showcase (Wed Apr 21)</option>
+      </select>
+
+      <label for="evName">Event Name</label>
+      <input id="evName" type="text" />
+
+      <div class="row2">
+        <div>
+          <label for="evOrg">Sponsoring Org</label>
+          <input id="evOrg" type="text" value="TU Dev" />
+        </div>
+        <div>
+          <label for="evContact">Primary Contact</label>
+          <input id="evContact" type="text" value="Alex Rivera (tua00001@temple.edu)" />
+        </div>
+      </div>
+
+      <div class="row3">
+        <div>
+          <label for="evDate">Event Date</label>
+          <input id="evDate" type="date" />
+        </div>
+        <div>
+          <label for="evStart">Start Time (ET)</label>
+          <input id="evStart" type="text" value="5:00 PM" />
+        </div>
+        <div>
+          <label for="evEnd">End Time (ET)</label>
+          <input id="evEnd" type="text" value="6:30 PM" />
+        </div>
+      </div>
+
+      <div class="row3">
+        <div>
+          <label for="evHeadcount">Est. Headcount</label>
+          <input id="evHeadcount" type="number" value="35" />
+        </div>
+        <div>
+          <label for="evBuffer">Setup / Teardown</label>
+          <input id="evBuffer" type="text" value="15 min before / 15 min after" />
+        </div>
+        <div>
+          <label for="evTier">Event Tier</label>
+          <select id="evTier">
+            <option value="Simple">Simple (Built-in A/V)</option>
+            <option value="Complex">Complex (Food / Large)</option>
+          </select>
+        </div>
+      </div>
+
+      <label for="evRoom">Preferred Room / Building</label>
+      <input id="evRoom" type="text" value="SERC Classroom / Lab (1925 N. 12th St.)" />
+
+      <label for="evAV">A/V &amp; Setup Notes</label>
+      <input id="evAV" type="text" value="Built-in Projector/HDMI, Whiteboard &amp; Markers; standard classroom layout; no food; Temple students only (no minors)." />
+
+      <label for="evDesc">Event Description</label>
+      <textarea id="evDesc" rows="3"></textarea>
+    </div>
+
+    <div class="card">
+      <h2>2. Guardrail Dates &amp; Bookmarklet</h2>
+      <div class="guardrail-box">
+        <strong>Auto-Calculated 25Live Deadlines:</strong>
+        <div class="dates-strip">
+          <div class="date-chip"><span id="prepLbl">Prep (T-14)</span><b id="prepDate">—</b></div>
+          <div class="date-chip"><span>Escalate (T-11)</span><b id="escDate">—</b></div>
+          <div class="date-chip"><span>Hard Cutoff (T-10)</span><b id="cutDate">—</b></div>
+        </div>
+      </div>
+
+      <div class="bookmarklet-stage">
+        <a id="bmLink" class="bookmarklet-btn" href="#">TUDev 25Live Autofill</a>
+        <div class="hint">
+          Drag this crimson button to your browser's <strong>Bookmarks Bar</strong>.<br />
+          Editing any field on the left updates the bookmarklet live.
+        </div>
+      </div>
+
+      <div class="btn-row">
+        <button class="sec" id="copyBriefBtn" type="button">Copy Plain-Text Brief</button>
+        <button class="sec" id="copyCodeBtn" type="button">Copy Bookmarklet URL</button>
+      </div>
+      <div id="toast" class="toast">Copied to clipboard!</div>
+
+      <h2 style="margin-top:18px;">3. How to Use in 25Live</h2>
+      <ol class="steps">
+        <li>Log in to <strong>TUPortal → TU Applications → Room Requests (Events &amp; Meetings)</strong> via Temple SSO &amp; Duo 2FA.</li>
+        <li>Open the <strong>Event Form</strong> in 25Live and click <strong>TUDev 25Live Autofill</strong> in your bookmarks bar.</li>
+        <li>The script auto-fills matching text inputs (Event Name, Headcount, Description, Comments/Notes) and opens a <strong>floating TUDev Copy HUD</strong> in the bottom-right corner for quick 1-click copy into any dropdown/date picker.</li>
+        <li>Submit the request, then paste your <strong>25Live Ref #</strong> &amp; <strong>Confirmed Room</strong> into the Master Schedule Sheet to silence T-11 alerts.</li>
+      </ol>
+
+      <pre id="briefPreview" class="brief"></pre>
+    </div>
+  </div>
+</div>
+
+<script>
+const PRESETS = [
+  { name: "TU Dev Workshop: Spring 2027 Kickoff & Workshop #1", date: "2027-01-20", start: "5:00 PM", end: "6:30 PM", hc: 40, buf: "15 min before / 15 min after", tier: "Simple", room: "SERC Classroom / Lab (1925 N. 12th St.)", av: "Built-in Projector/HDMI, Whiteboard & Markers; standard classroom layout; no food; Temple students only (no minors).", desc: "Spring 2027 kickoff and interactive software development workshop hosted by TU Dev for Temple University students." },
+  { name: "TU Dev Workshop: Biweekly Workshop #2", date: "2027-02-03", start: "5:00 PM", end: "6:30 PM", hc: 35, buf: "15 min before / 15 min after", tier: "Simple", room: "SERC Classroom / Lab (1925 N. 12th St.)", av: "Built-in Projector/HDMI, Whiteboard & Markers; standard classroom layout; no food; Temple students only (no minors).", desc: "Hands-on technical software development workshop hosted by TU Dev for Temple University students." },
+  { name: "TU Dev Workshop: Biweekly Workshop #3", date: "2027-02-17", start: "5:00 PM", end: "6:30 PM", hc: 35, buf: "15 min before / 15 min after", tier: "Simple", room: "SERC Classroom / Lab (1925 N. 12th St.)", av: "Built-in Projector/HDMI, Whiteboard & Markers; standard classroom layout; no food; Temple students only (no minors).", desc: "Hands-on technical software development workshop hosted by TU Dev for Temple University students." },
+  { name: "TU Dev Workshop: Biweekly Workshop #4 (Post-Spring Break)", date: "2027-03-10", start: "5:00 PM", end: "6:30 PM", hc: 35, buf: "15 min before / 15 min after", tier: "Simple", room: "SERC Classroom / Lab (1925 N. 12th St.)", av: "Built-in Projector/HDMI, Whiteboard & Markers; standard classroom layout; no food; Temple students only (no minors).", desc: "Post-Spring Break technical workshop hosted by TU Dev for Temple University students." },
+  { name: "TU Dev Workshop: Biweekly Workshop #5", date: "2027-03-24", start: "5:00 PM", end: "6:30 PM", hc: 35, buf: "15 min before / 15 min after", tier: "Simple", room: "SERC Classroom / Lab (1925 N. 12th St.)", av: "Built-in Projector/HDMI, Whiteboard & Markers; standard classroom layout; no food; Temple students only (no minors).", desc: "Hands-on technical software development workshop hosted by TU Dev for Temple University students." },
+  { name: "TU Dev x Partner Club: Spring Collaboration Event", date: "2027-04-02", start: "5:00 PM", end: "7:00 PM", hc: 60, buf: "30 min before / 30 min after", tier: "Complex", room: "SERC Lobby / Large Classroom (1925 N. 12th St.)", av: "Projector/HDMI, Microphone, Tables for Catering/Check-in; Complex event planning meeting required (T-20 bus. days).", desc: "Joint technical workshop and networking collaboration hosted by TU Dev and partner CST student organization." },
+  { name: "TU Dev Workshop: Biweekly Workshop #6", date: "2027-04-07", start: "5:00 PM", end: "6:30 PM", hc: 30, buf: "15 min before / 15 min after", tier: "Simple", room: "SERC Classroom / Lab (1925 N. 12th St.)", av: "Built-in Projector/HDMI, Whiteboard & Markers; standard classroom layout; no food; Temple students only (no minors).", desc: "Hands-on technical software development workshop hosted by TU Dev for Temple University students." },
+  { name: "TU Dev Workshop #7: End-of-Semester Showcase", date: "2027-04-21", start: "5:00 PM", end: "6:30 PM", hc: 40, buf: "15 min before / 15 min after", tier: "Simple", room: "SERC Classroom / Lab (1925 N. 12th St.)", av: "Built-in Projector/HDMI, Whiteboard & Markers; standard classroom layout; no food; Temple students only (no minors).", desc: "End-of-semester student project showcase and wrap-up session hosted by TU Dev." }
+];
+
+const $ = (id) => document.getElementById(id);
+const fields = ["evName","evOrg","evContact","evDate","evStart","evEnd","evHeadcount","evBuffer","evTier","evRoom","evAV","evDesc"];
+
+function shiftDate(iso, days) {
+  if (!iso) return "—";
+  const d = new Date(iso + "T12:00:00");
+  d.setDate(d.getDate() + days);
+  return d.toISOString().slice(0, 10);
+}
+
+function getData() {
+  return {
+    name: $("evName").value.trim(),
+    org: $("evOrg").value.trim(),
+    contact: $("evContact").value.trim(),
+    date: $("evDate").value,
+    start: $("evStart").value.trim(),
+    end: $("evEnd").value.trim(),
+    headcount: $("evHeadcount").value.trim(),
+    buffer: $("evBuffer").value.trim(),
+    tier: $("evTier").value,
+    room: $("evRoom").value.trim(),
+    av: $("evAV").value.trim(),
+    desc: $("evDesc").value.trim()
+  };
+}
+
+function buildBookmarklet(d) {
+  const fn = function(data) {
+    function setVal(el, val) {
+      if (!el || !val) return false;
+      const proto = el.tagName === "TEXTAREA" ? HTMLTextAreaElement.prototype : HTMLInputElement.prototype;
+      const desc = Object.getOwnPropertyDescriptor(proto, "value");
+      if (desc && desc.set) desc.set.call(el, val); else el.value = val;
+      el.dispatchEvent(new Event("input", { bubbles: true }));
+      el.dispatchEvent(new Event("change", { bubbles: true }));
+      el.style.outline = "2px solid #9D2235";
+      return true;
+    }
+    const inputs = Array.from(document.querySelectorAll("input, textarea")).filter(e => e.type !== "hidden" && e.type !== "checkbox" && e.type !== "radio" && !e.disabled);
+    const rules = [
+      { key: "Event Name", re: /(event.?name|event.?title|name)/i, val: data.name },
+      { key: "Headcount", re: /(headcount|expected|attend|count)/i, val: data.headcount },
+      { key: "Description", re: /(description|purpose|details)/i, val: data.desc },
+      { key: "Comments / Setup", re: /(comment|note|setup|special|resource|av)/i, val: "Preferred: " + data.room + " | Buffer: " + data.buffer + " | " + data.av }
+    ];
+    const filled = [];
+    rules.forEach(r => {
+      for (const el of inputs) {
+        const lbl = (el.getAttribute("aria-label") || "") + " " + (el.placeholder || "") + " " + (el.name || "") + " " + (el.id || "");
+        if (r.re.test(lbl) && !el.value) {
+          if (setVal(el, r.val)) { filled.push(r.key); break; }
+        }
+      }
+    });
+    const old = document.getElementById("tudev-25live-hud");
+    if (old) old.remove();
+    const hud = document.createElement("div");
+    hud.id = "tudev-25live-hud";
+    hud.style.cssText = "position:fixed;bottom:16px;right:16px;z-index:999999;width:340px;max-height:80vh;overflow:auto;background:#fff;border:2px solid #9D2235;border-radius:12px;box-shadow:0 12px 32px rgba(0,0,0,.22);font-family:system-ui,sans-serif;font-size:12px;color:#1e293b;";
+    const rows = [
+      ["Event Name", data.name],
+      ["Organization", data.org],
+      ["Date & Time", data.date + " | " + data.start + " - " + data.end + " ET"],
+      ["Setup/Teardown", data.buffer],
+      ["Headcount", data.headcount],
+      ["Preferred Room", data.room],
+      ["A/V & Notes", data.av],
+      ["Description", data.desc]
+    ];
+    let html = '<div style="background:#9D2235;color:#fff;padding:10px 12px;font-weight:700;display:flex;justify-content:space-between;align-items:center;"><span>TUDev 25Live Quick-Fill HUD</span><button id="tudev-close" style="background:none;border:none;color:#fff;cursor:pointer;font-size:16px;">×</button></div>';
+    html += '<div style="padding:8px 12px;background:#FDF2F4;border-bottom:1px solid #f1cfd5;">Auto-filled: <b>' + (filled.length ? filled.join(", ") : "None detected on this page — use Copy buttons below") + '</b></div><div style="padding:10px 12px;">';
+    rows.forEach((r, i) => {
+      html += '<div style="margin-bottom:8px;display:flex;justify-content:space-between;gap:8px;align-items:flex-start;"><div><div style="font-weight:700;color:#64748b;font-size:10px;text-transform:uppercase;">' + r[0] + '</div><div style="word-break:break-word;">' + r[1].replace(/</g,"&lt;") + '</div></div><button data-i="' + i + '" style="flex-shrink:0;padding:4px 8px;border:1px solid #cbd5e1;border-radius:6px;background:#f8fafc;cursor:pointer;font-size:11px;font-weight:600;">Copy</button></div>';
+    });
+    html += '</div>';
+    hud.innerHTML = html;
+    document.body.appendChild(hud);
+    hud.querySelector("#tudev-close").onclick = () => hud.remove();
+    hud.querySelectorAll("button[data-i]").forEach(btn => {
+      btn.onclick = () => {
+        navigator.clipboard.writeText(rows[Number(btn.dataset.i)][1]);
+        btn.textContent = "Copied!";
+        setTimeout(() => btn.textContent = "Copy", 1200);
+      };
+    });
+  };
+  return "javascript:(" + fn.toString() + ")(" + JSON.stringify(d) + ");";
+}
+
+function update() {
+  const d = getData();
+  const prepOffset = d.tier === "Complex" ? -28 : -14;
+  $("prepLbl").textContent = d.tier === "Complex" ? "Complex Prep (T-28)" : "Prep (T-14)";
+  $("prepDate").textContent = shiftDate(d.date, prepOffset);
+  $("escDate").textContent = shiftDate(d.date, -11);
+  $("cutDate").textContent = shiftDate(d.date, -10);
+  const bmUrl = buildBookmarklet(d);
+  $("bmLink").href = bmUrl;
+  $("briefPreview").textContent =
+`=== TUDev 25Live Booking Brief ===
+Event Name:      ${d.name}
+Organization:    ${d.org}
+Primary Contact: ${d.contact}
+Event Tier:      ${d.tier}
+Date & Time:     ${d.date} | ${d.start} – ${d.end} ET
+Setup/Teardown:  ${d.buffer}
+Est. Headcount:  ${d.headcount}
+Preferred Room:  ${d.room}
+A/V & Setup:     ${d.av}
+Description:     ${d.desc}
+Guardrails:      Prep ${shiftDate(d.date, prepOffset)} | Escalate ${shiftDate(d.date, -11)} | Hard Cutoff ${shiftDate(d.date, -10)}`;
+}
+
+function loadPreset(idx) {
+  const p = PRESETS[idx];
+  $("evName").value = p.name;
+  $("evDate").value = p.date;
+  $("evStart").value = p.start;
+  $("evEnd").value = p.end;
+  $("evHeadcount").value = p.hc;
+  $("evBuffer").value = p.buf;
+  $("evTier").value = p.tier;
+  $("evRoom").value = p.room;
+  $("evAV").value = p.av;
+  $("evDesc").value = p.desc;
+  update();
+}
+
+function showToast(msg) {
+  const t = $("toast");
+  t.textContent = msg;
+  t.style.display = "block";
+  setTimeout(() => t.style.display = "none", 2000);
+}
+
+$("preset").addEventListener("change", (e) => loadPreset(Number(e.target.value)));
+fields.forEach(id => $(id).addEventListener("input", update));
+$("copyBriefBtn").addEventListener("click", () => {
+  navigator.clipboard.writeText($("briefPreview").textContent);
+  showToast("Plain-text 25Live brief copied!");
+});
+$("copyCodeBtn").addEventListener("click", () => {
+  navigator.clipboard.writeText($("bmLink").href);
+  showToast("Bookmarklet javascript: URL copied — paste into a new browser bookmark!");
+});
+
+loadPreset(0);
+</script>
+</body>
+</html>

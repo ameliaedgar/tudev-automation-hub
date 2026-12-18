@@ -1,0 +1,17 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+dist/
+build/
+.venv/
+.pytest_cache/
+
+# Local secrets and runtime state (NEVER commit tokens or live server state)
+.env
+config/tudev.yaml
+data/
+*.db
+*.sqlite3
+.tudev_drafts.json

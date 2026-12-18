@@ -1,0 +1,10 @@
+services:
+  tudev-discord-bot:
+    build: .
+    container_name: tudev-discord-bot
+    restart: unless-stopped
+    env_file:
+      - .env
+    volumes:
+      - ./config/tudev.yaml:/app/config/tudev.yaml:ro
+      - ./data:/app/data

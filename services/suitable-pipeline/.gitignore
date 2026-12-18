@@ -1,0 +1,26 @@
+# Python artifacts
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+dist/
+build/
+.venv/
+.pytest_cache/
+
+# Local config & runtime state
+config.json
+.env
+state/
+
+# Student PII & real exports (NEVER commit member data to Git)
+output/
+data/
+*.csv
+*.xlsx
+!tests/fixtures/*.csv
+
+# OS / Editor
+.DS_Store
+.vscode/
+.idea/

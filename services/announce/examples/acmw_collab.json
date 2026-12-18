@@ -1,0 +1,22 @@
+{
+  "event_id": "EVT-06",
+  "event_type": "collab",
+  "title": "TUDev x ACM-W: Spring Build Night & Portfolio Review",
+  "subtitle": "Co-hosted evening of project building, resume/GitHub reviews, and campus tech community.",
+  "description": "TUDev and ACM-W are teaming up for a collaborative evening in SERC. Bring an in-progress side project, resume, or portfolio site for peer feedback, or start a quick mini-project with a small group.",
+  "date": "2027-04-02",
+  "start_time": "5:00 PM",
+  "end_time": "7:00 PM",
+  "location": "SERC Lobby / Large Classroom (1925 N. 12th St.)",
+  "partner_org": "ACM-W Temple",
+  "speaker": "TUDev & ACM-W Officers",
+  "rsvp_url": "https://tudev.org/events",
+  "food_or_notes": "Light refreshments planned (pending 25Live confirmation). All majors welcome.",
+  "highlights": [
+    "Live GitHub & portfolio feedback stations",
+    "Lightning demos from TUDev and ACM-W members",
+    "Networking with students across CIS, CS, and Data Science"
+  ],
+  "role_mentions": ["undergrad"],
+  "discord_channel": "announcements"
+}

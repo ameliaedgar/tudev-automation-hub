@@ -1,0 +1,16 @@
+{
+  "event_id": "EVT-01",
+  "event_type": "recap",
+  "title": "Spring 2027 Kickoff & Build Your First API Workshop",
+  "subtitle": "Slides, starter code, and next workshop date.",
+  "description": "Thanks to everyone who came out to our Spring 2027 kickoff workshop. The starter repository, slide deck, and deployment checklist are linked below if you want to finish your endpoints or review anything we covered.",
+  "slides_or_repo_url": "https://github.com/tudev",
+  "rsvp_url": "https://tudev.org/events",
+  "highlights": [
+    "Starter repository + finished branch on GitHub",
+    "Next biweekly workshop: Wednesday, Feb 3 at 5:00 PM ET in SERC",
+    "Share your deployed link in #demos for feedback"
+  ],
+  "food_or_notes": "Make sure you signed in on our Suitable form so your attendance counts toward active membership.",
+  "discord_channel": "announcements"
+}

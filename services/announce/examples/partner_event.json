@@ -1,0 +1,14 @@
+{
+  "event_type": "partner_event",
+  "title": "Temple Women in Tech Career Panel",
+  "subtitle": "Sharing an upcoming panel hosted by ACM-W Temple.",
+  "description": "Our friends at ACM-W Temple are hosting a career panel with local software engineers and alumni covering internships, technical interviews, and breaking into your first engineering role.",
+  "date": "2027-02-25",
+  "start_time": "5:30 PM",
+  "end_time": "7:00 PM",
+  "location": "SERC 306 (1925 N. 12th St.)",
+  "partner_org": "ACM-W Temple",
+  "rsvp_url": "https://temple.campuslabs.com/engage/organization/tudev",
+  "food_or_notes": "Shared on behalf of ACM-W Temple. Open to all Temple students.",
+  "discord_channel": "announcements"
+}

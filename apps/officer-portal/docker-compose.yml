@@ -1,0 +1,24 @@
+services:
+  tudev-officer-portal:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: tudev-officer-portal:latest
+    container_name: tudev-officer-portal
+    restart: unless-stopped
+    ports:
+      - "${PORT:-3000}:3000"
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      NODE_ENV: production
+      HOSTNAME: 0.0.0.0
+      PORT: "3000"
+      AUTH_TRUST_HOST: "true"
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://127.0.0.1:3000/api/healthz"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 20s

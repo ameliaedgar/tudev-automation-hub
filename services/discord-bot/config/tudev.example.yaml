@@ -1,0 +1,99 @@
+# Copy this file to config/tudev.yaml and fill in your TUDev Discord server IDs.
+# Tip: Enable Developer Mode in Discord (Settings -> Advanced -> Developer Mode)
+# to right-click any server, channel, role, or user and "Copy ID".
+# Or run `tudev-discord server channels` / `tudev-discord server roles` once your token is connected!
+
+guild_id: "000000000000000000"
+
+# Discord User IDs allowed to approve announcements and replies (President by default).
+# STRICT GUARDRAIL: Only listed users can click Approve/Edit/Reject buttons or run /announce.
+approver_user_ids:
+  - "000000000000000000"
+
+# Where the 24/7 bot sends incoming triage cards & announcement previews
+# with interactive Approve / Edit / Dismiss buttons:
+#   - "dm":      sends directly to your Discord DMs (uses approvals_dm_user_id
+#                or defaults to the first user in approver_user_ids)
+#   - "channel": sends to approvals_channel_id (in TUDev or a personal server)
+approvals_destination: "dm"
+
+# Channel ID for approvals when approvals_destination is "channel"
+# (can live in the TUDev server OR your personal server)
+approvals_channel_id: "000000000000000000"
+
+# Optional: If your approvals channel is in a PERSONAL server (different from guild_id),
+# put your personal server's Guild ID here so /announce, /queue, and /health work there too!
+# approvals_guild_id: "000000000000000000"
+
+# Optional: Override which user receives DMs when approvals_destination is "dm"
+# (defaults to the first ID in approver_user_ids)
+# approvals_dm_user_id: "000000000000000000"
+
+# Named channel aliases so CLI, slash commands, and Track B fan-out can reference
+# logical names ("announcements", "partner_events", etc.) instead of raw snowflakes.
+channels:
+  announcements: "000000000000000000"
+  workshops: "000000000000000000"
+  partner_events: "000000000000000000"
+  general: "000000000000000000"
+  officers: "000000000000000000"
+
+# Named role aliases for announcement pings (e.g., "@Workshops", "@Members").
+# Leave empty or use "everyone" / "here" only when explicitly intended.
+roles:
+  members: "000000000000000000"
+  workshops: "000000000000000000"
+  officers: "000000000000000000"
+
+# Channels the 24/7 bot monitors (and `tudev-discord inbox` scans) for member questions
+# and partner outreach that need President triage/replies.
+monitored_channels:
+  - "general"
+
+# Triage sensitivity for incoming messages in monitored channels:
+#   - "questions_and_mentions": triggers on "?" / help keywords / bot or officer mentions (recommended)
+#   - "mentions_only": triggers only when the bot or an approver is mentioned
+#   - "all": queues every non-bot message from non-approvers
+triage_mode: "questions_and_mentions"
+
+# Optional per-channel overrides (club_keywords_and_mentions skips bare '?' casual chatter)
+channel_triage_modes:
+  general: "club_keywords_and_mentions"
+
+# Keywords (case-insensitive) that flag a message for triage
+triage_keywords:
+  - "?"
+  - "workshop"
+  - "meeting"
+  - "room"
+  - "collab"
+  - "partner"
+  - "acm"
+  - "acmw"
+  - "acm-w"
+  - "suitable"
+  - "owl connect"
+  - "sponsor"
+  - "help"
+  - "when is"
+  - "where is"
+  - "tudev"
+
+# AI Conversation Summaries, Recommended Replies & Daily Brief
+ai:
+  enabled: true
+  provider: "gemini"            # "gemini" or "openai_compatible"
+  model: "gemini-3.5-flash-lite"
+  context_message_limit: 12     # prior messages read for conversation context
+  instant_dm_min_urgency: "medium"  # "low", "medium", or "high"
+  daily_brief_hour_et: 18       # 6:00 PM ET automatic Daily Brief DM (set null to disable)
+  daily_brief_lookback_hours: 24
+
+# Official TUDev Branding (https://tudev.org/branding)
+branding:
+  club_name: "TUDev"
+  footer_text: "TUDev • Temple University"
+  accent_color_hex: "#A41E35"
+  collab_color_hex: "#1D4ED8"
+  partner_color_hex: "#0F766E"
+  general_color_hex: "#374151"

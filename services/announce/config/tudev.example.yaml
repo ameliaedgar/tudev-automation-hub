@@ -1,0 +1,67 @@
+# TUDev Multi-Channel Announcement Hub Configuration
+# Safe defaults aligned with TUDev Brand Guidelines and tudev-ops policy.
+
+club:
+  name: "TUDev"
+  university: "Temple University"
+  website_url: "https://tudev.org"
+  cms_url: "https://cms.example.org"
+  discord_invite_url: "https://discord.gg/your-invite-code"
+  owlconnect_url: "https://temple.campuslabs.com/engage/organization/tudev"
+  instagram_handle: "@tu.dev"
+  instagram_url: "https://www.instagram.com/tu.dev/"
+  club_email: "tudev-ops@example.com"
+  club_email_alias: "tudev@temple.edu"
+  president_name: "Alex Rivera"
+  president_email: "tua00001@temple.edu"
+  timezone: "America/New_York"
+
+branding:
+  cherry_red: "#A41E35"
+  deep_cherry: "#621220"
+  charcoal: "#222222"
+  slate_grey: "#899197"
+  off_white: "#F8F9FA"
+  white: "#FFFFFF"
+  footer_text: "TUDev • Temple University • tudev.org"
+
+discord:
+  guild_id: "000000000000000000"
+  announcements_channel_id: "000000000000000000"
+  social_media_channel_id: "000000000000000000"
+  meeting_plans_channel_id: "000000000000000000"
+  default_role_mentions: []
+  roles:
+    officers: "000000000000000000"
+    interns: "000000000000000000"
+    undergrad: "000000000000000000"
+    faculty: "000000000000000000"
+    alumni: "000000000000000000"
+
+email:
+  # CRITICAL: Always pinned to tudev-ops@example.com (NEVER personal account)
+  composio_mcp_url: "https://connect.composio.dev/mcp"
+  composio_gmail_account: "gmail_club-account"
+  advisor_name: "Prof. Jordan Ellis"
+  advisor_email: "tuf00001@temple.edu"
+  # Replace TBD once confirmed with Temple CST / CIS communications contact
+  cst_department_recipients:
+    - "CST_COMMUNICATIONS_TBD@temple.edu"
+  cst_cc_recipients:
+    - "tuf00001@temple.edu"
+
+directus:
+  base_url: "https://cms.example.org"
+  events_collection: "events"
+  # Safety default: create items as 'draft' until explicitly published on approval
+  default_status: "draft"
+
+calendar:
+  calendar_id: "tudev-ops@example.com"
+  timezone: "America/New_York"
+  default_color_id: "11"
+  send_updates: "none"
+
+sheets:
+  master_sheet_id: "YOUR_MASTER_SHEET_ID"
+  events_tab: "Events_25Live"

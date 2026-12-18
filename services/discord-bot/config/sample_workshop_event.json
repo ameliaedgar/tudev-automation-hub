@@ -1,0 +1,13 @@
+{
+  "event_type": "workshop",
+  "title": "Intro to FastAPI & Deploying Your First Backend",
+  "description": "Join TU Dev for our biweekly hands-on workshop! We'll build a REST API in Python with FastAPI, test it live, and deploy it so you can link it on your resume. All experience levels welcome!",
+  "date_time": "Wednesday, Feb 18 • 5:30 PM – 7:00 PM",
+  "location": "SERC Room 306",
+  "rsvp_url": "https://temple.campuslabs.com/engage/organization/tudev",
+  "slides_or_repo_url": "https://github.com/tudev",
+  "speaker": "TU Dev Workshop Team",
+  "food_or_notes": "Bring your laptop! Pizza and refreshments provided.",
+  "role_mentions": ["workshops"],
+  "channel": "announcements"
+}
